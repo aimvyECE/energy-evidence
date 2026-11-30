@@ -24,3 +24,17 @@ No external audit, real-world field test or production performance benchmark is 
 ## HTML site attribution regression
 
 Local Python 3.12 verification: all 31 tests pass. The new two-site test ties the central estimate and scenario bounds to the correct site heading and verifies escaping. Both documented CLI examples were regenerated; their JSON outputs are byte-for-byte identical to the previous fixtures. This is an HTML-only correction, not a change to the emissions method or schema.
+
+## Matched-calendar comparison extension (2026-11-13)
+
+- `python -m unittest discover -s tests -v`: 38 tests passed locally.
+- `python -m compileall -q energy_report tests`: passed.
+- New comparison CLI generated `examples/matched-comparison.json` from a wholly
+  synthetic CSV; the workshop fixture verifies −20% kWh and +20% cost using
+  January only, excluding unmatched February/March observations.
+- Eight tests cover unequal coverage, no common months, zero baseline, site/year
+  selection, complete-year ordering and exact decimal totals, invalid years and
+  duplicate API rows, nonadjacent years without annualization, and CLI provenance/no-overwrite/invalid input.
+
+No real-data evaluation, weather normalization, user-interface change, or
+production-readiness claim. Remote CI must be checked against the published SHA.
