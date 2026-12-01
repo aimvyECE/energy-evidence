@@ -24,3 +24,14 @@ No external audit, real-world field test or production performance benchmark is 
 ## HTML site attribution regression
 
 Local Python 3.12 verification: all 31 tests pass. The new two-site test ties the central estimate and scenario bounds to the correct site heading and verifies escaping. Both documented CLI examples were regenerated; their JSON outputs are byte-for-byte identical to the previous fixtures. This is an HTML-only correction, not a change to the emissions method or schema.
+
+## Explicit site register (2026-11-17)
+
+38 tests pass locally (Python 3.12), including eight new tests for completely
+absent sites, unlisted observations retained, measured zero versus missing,
+case/whitespace rules, invalid/duplicate names without partial mutation,
+deterministic ordering, repeated application, HTML escaping, and CLI composition
+with scenario envelopes. `compileall` and `git diff --check` also pass.
+A synthetic CLI run identifies a missing warehouse without adding fictional
+readings or changing observed totals. No real data, browser visual QA or external
+verification of a declared register was performed. Check remote CI separately.
